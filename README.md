@@ -58,7 +58,6 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser.
 ## Contact & Profiles
 
 - **Email**: [shahunikam2008@gmail.com](mailto:shahunikam2008@gmail.com)
-- **Phone / WhatsApp**: `+91 9834390783`
 - **GitHub**: [github.com/shahu-nikam](https://github.com/shahu-nikam)
 - **LinkedIn**: [linkedin.com/in/shahu-nikam](https://www.linkedin.com/in/shahu-nikam)
 - **HackerRank**: `@shahunikam2008`
