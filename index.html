@@ -1,475 +1,553 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
+  <title>Shahu Nikam — Portfolio | Data Analytics &amp; Python / AI Developer</title>
+  <meta name="description" content="Portfolio of Shahu Nikam — IT Diploma Student, Data Analytics Intern at R3 Systems, and Python / AI Developer.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-<script>
-  (function(){
-    emailjs.init("YOUR_PUBLIC_KEY"); 
-  })();
-</script>
-
 <body>
-<!-- CERTIFICATE VIEWER -->
-<div id="certModal" class="cert-modal">
-  <span class="close-btn" onclick="closeCert()">×</span>
-  <img id="certImage">
-  </div>
+  <div id="scrollBar" aria-hidden="true"></div>
 
-<!--HEADER -->
-<header class="header">
-  <nav class="nav">
-    <div id="scrollBar"></div>
-    <h2 class="logo">MyPortfolio</h2> 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#Projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-<a href="assests/CV/shahu_nikam_resume.pdf" download="Shahu_Nikam_Resume.pdf">
- <button class="btn">Download CV</button>
-</a>
-    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-</header>
-
-<!--HERO -->
-<section id="home" class="hero">
-  <div class="hero-text">
-    <h1>Hi, I'm <span class="highlight">SHAHU NIKAM</span></h1>
-    <h2>I am <span id="typing"></span><span class="cursor">|</span></h2>
-
-<div class="socials">
-
-  <a href="https://instagram.com/snikam_.45" target="_blank" data-name="Instagram">
-    <i class="fab fa-instagram"></i>
-  </a>
-
-  <a href="https://wa.me/91983439083" target="_blank" data-name="WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
-  <a href="mailto:shahunikam2008@gmail.com" data-name="Email">
-    <i class="fas fa-envelope"></i>
-  </a>
-
-  <a href="https://github.com/shahu-nikam" target="_blank" data-name="GitHub">
-    <i class="fab fa-github"></i>
-  </a>
-
-  <a href="https://linkedin.com/in/shahu-nikam-08a568399" target="_blank" data-name="LinkedIn">
-    <i class="fab fa-linkedin"></i>
-  </a>
-
-</div>
-  </div>
-
-  <div class="hero-img">
-        <div class="circle">
-  <img src="assests/images/profile.png" alt="Profile" class="profile-img">
-  </div>
-  </div>
-</section>
-
-
-<br><br><br><br>
-<section id="about" class="section">
-    <h2 class="about-heading">
-    ABOUT <span>ME</span>
-  </h2>
-<div class="about-container">
-
-  <!-- LEFT SIDE -->
-  <div class="terminal-box">
-    <div class="terminal-top">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-
-    <p><span></span>I am</p>
-    <h3>SHAHU NIKAM</h3>
-
-    <p><span></span> status</p>
-    <h4>IT Diploma Student & Frontend Developer</h4>
-
-    <p><span></span> current_mission</p>
-    <h4>Building AI Vision Project For Visually Impaired</h4>
-
-    <p><span></span> tech_stack</p>
-
-    <div class="tech-stack">
-      <span>Python</span>
-      <span>Java</span>
-      <span>CPP</span>
-      <span>HTML</span>
-      <span>CSS</span>
-      <span>JavaScript</span>
-      <span>SQL</span>
-      <span>Power BI</span>
-      <span>Figma</span>
-
-    </div>
-
-  </div>
-
-  <!-- RIGHT SIDE -->
-<div class="journey-box">
-
-  <div class="journey-item">
-    <div class="dot"></div>
-
-    <div>
-<h3>10th Completed</h3>
-
-<p>
- Completed SSC with
-<span class="journey-highlight">90%</span>
-and developed strong interest in technology.
-      </p>
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close modal" data-close-modal>&times;</button>
+      <span class="modal-num" id="modalNum">01</span>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-stack" id="modalStack"></p>
+      <ul class="modal-bullets" id="modalBullets"></ul>
+      <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
 
-  <div class="journey-item">
-    <div class="dot"></div>
+  <!-- TOP UTILITY BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand-role">
+        <span class="star-mark" aria-hidden="true">&#10035;</span>
+        <span>DATA ANALYTICS &amp; PYTHON DEVELOPER</span>
+      </a>
 
-    <div>
-      <h3>Diploma First Year</h3>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Contact</a>
+        <a href="assests/CV/shahu_nikam_resume.pdf" class="mobile-only-cv js-cv-trigger">Download CV &amp; View &nearr;</a>
+      </nav>
 
-      <p>
-        Completed first year with
-        <span class="journey-highlight">80%</span>
-        while learning programming and web development.
-      </p>
+      <div class="topbar-actions">
+        <a href="assests/CV/shahu_nikam_resume.pdf" class="cv-link js-cv-trigger" title="Opens resume in new tab and downloads PDF">
+          <span>DOWNLOAD CV</span>
+          <span class="arrow-glyph">&rarr;</span>
+        </a>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-  </div>
-
-  <div class="journey-item">
-    <div class="dot"></div>
-
-    <div>
-      <h3>Diploma Second Year</h3>
-
-      <p>
-        Achieved
-        <span class="journey-highlight">90%</span>
-        and built multiple real-world projects.
-      </p>
-    </div>
-  </div>
-
-  <div class="journey-item">
-    <div class="dot"></div>
-
-    <div>
-      <h3>Industry Internship</h3>
-
-      <p>
-        Completed internship at
-        <span class="journey-highlight">R3 System</span>
-        and gained real-world development experience.
-      </p>
-    </div>
-  </div>
-
-  <div class="journey-item">
-    <div class="dot"></div>
-
-<div>
-<h3>Hackathon GrandFinale 2025</h3>
-
-<p>
-Achieved
-<span class="journey-highlight">Runner-Up</span>
- position by contributing to software and hardware innovation.
-      </p>
-    </div>
-  </div>
-
-</div>
-
-</div></section>
-<br><br>
-
-<section id="skills">
-
-<h2 class="modern-title">
-  MY <span>SKILLS</span>
-</h2>
-<br>
-<p class="modern-subtitle">
-Here are some of the programming languages and technologies I'm learning and trying to become an expert at!
-</p>
-
-<div class="skills-pills">
-
-<div class="skill-pill">
-<i class="fab fa-html5"></i>
-<span>HTML</span>
-</div>
-
-<div class="skill-pill">
-<i class="fab fa-css3-alt"></i>
-<span>CSS</span>
-</div>
-
-<div class="skill-pill">
-<i class="fab fa-js"></i>
-<span>JS</span>
-</div>
-
-<div class="skill-pill">
-<i class="fab fa-java"></i>
-<span>JAVA</span>
-</div>
-
-<div class="skill-pill">
-<i class="fas fa-code"></i>
-<span>CPP</span>
-</div>
-
-
-<div class="skill-pill">
-<i class="fab fa-python"></i>
-<span>PYTHON</span>
-</div>
-
-<div class="skill-pill">
-<i class="fas fa-database"></i>
-<span>SQL</span>
-</div>
-
-<div class="skill-pill">
-    <i class="fas fa-chart-line"></i>
-    <span>DATA ANALYTICS</span>
-</div>
-<div class="skill-pill">
-<i class="fab fa-figma"></i>
-<span>Figma</span>
-</div>
-</div>
-</section>
-<br><br>
-<br><br>
-<br><br>
-
-<section id="Projects" class="section"><!-- ===== PROJECT SECTION ===== -->
-
-<center><h2 class="modern-title">
-  MY <span>PROJECTS</span>
-</h2></center>
-<br>
-  <div class="projects-container">
-
-    <!-- PROJECT 1 -->
-    <a href="https://github.com/shahu-nikam"
-       target="_blank"
-       class="project-card">
-
-<div class="project-live">
-
-  <img src="assests/projects/pot.png" alt="Project Preview">
-
-  <div class="live-overlay">
-    <span>VIEW PROJECT</span>
-  </div>
-
-</div>
-
-      <div class="project-info">
-
-        <h3>Portfolio Website</h3>
-
-        <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div></div>
-
-    </a>
-
-
-
-    <!-- PROJECT 2 -->
-    <a href="https://github.com/shahu-nikam/Spaceshooter"
-       target="_blank"
-       class="project-card">
-
-<div class="project-live">
-
-  <img src="assests/projects/po.png" alt="Project Preview">
-
-  <div class="live-overlay">
-    <span>VIEW PROJECT</span>
-  </div>
-
-</div>
-      <div class="project-info">
-
-        <h3>space shooter Game</h3>
-
-        <div class="project-tags">
-          <span>Python</span>
-          <span>Sql</span>
-        </div></div>
-
-    </a>
-
-
-
-    <!-- PROJECT 3 -->
-    <a href="https://github.com/shahu-nikam"
-       target="_blank"
-       class="project-card">
-
-<div class="project-live">
-
-  <img src="assests/projects/por.png" alt="Project Preview">
-
-  <div class="live-overlay">
-    <span>VIEW PROJECT</span>
-  </div>
-
-</div>
-
-      <div class="project-info">
-
-        <h3>AI Manager(Jarvis)</h3>
-
-        <div class="project-tags">
-          <span>Python</span>
-          <span>Canvas</span>
-        </div></div>
-
-    </a>
-
-
-</div>
-     
-
-    </a>
-
-  </div>
-
-</section>
-<br>
-<br>
-<br>
-<section id="contact">
-
-    <div class="contact-title">
-        <h2>CONTACT <span>ME</span></h2>
-    </div>
-
-    <div class="contact-container">
-        <div class="contact-form-box">
-
-            <h3>Message me</h3>
-<form action="https://api.web3forms.com/submit" method="POST">
-
-<input type="hidden"
-name="access_key"
-value="91dd446a-02e3-4b31-a666-0130445f4784">
-
-<input type="hidden" name="subject"
-value="New Portfolio Message">
-
-    <div class="input-row">
-
-        <input type="text"
-        name="name"
-        placeholder="Your Name"
-        required>
-
-        <input type="email"
-        name="email"
-        placeholder="Your Email"
-        required>
-
-    </div>
-
-    <input type="text"
-    name="subject"
-    placeholder="Subject"
-    class="full-input"
-    required>
-
-    <textarea
-    name="message"
-    placeholder="Your Message"
-    required></textarea>
-
-    <button type="submit">Send Message</button>
-
-</form>
-        </div>
-
-        <!-- RIGHT SIDE -->
-
-        <div class="contact-info">
-
-            <h3>Get in Touch</h3>
-
-            <p>
-                If you have any project idea or want to work together,
-                feel free to contact me anytime.
-            </p>
-
-            <!-- ITEM -->
-
-            <div class="info-item">
-                <i class="fas fa-user"></i>
-
-                <div>
-                    <h4>Name</h4>
-                    <span>Shahu Nikam</span>
-                </div>
-            </div>
-
-            <!-- ITEM -->
-
-            <div class="info-item">
-                <i class="fas fa-location-dot"></i>
-
-                <div>
-                    <h4>Address</h4>
-                    <span>AT Post Satana-423301</span>
-                </div>
-            </div>
-
-            <!-- ITEM -->
-
-            <div class="info-item">
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-masthead-wrap">
+        <aside class="side-rail side-rail-left" aria-hidden="true">
+          <span>PYTHON &amp; AI</span>
+          <span class="rail-line"></span>
+          <span>DATA ANALYTICS</span>
+        </aside>
+
+        <h1 class="masthead" aria-label="Portfolio">PORTFOLIO</h1>
+
+        <aside class="side-rail side-rail-right" aria-hidden="true">
+          <span>FLASK &amp; WEB</span>
+          <span class="rail-line"></span>
+          <span>POWER BI &amp; SQL</span>
+        </aside>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">HELLO, I&rsquo;M</p>
+          <h2 class="hero-name">
+            <span>SHAHU</span>
+            <span>NIKAM</span>
+          </h2>
+          <p class="hero-subtitle">DATA ANALYTICS &amp; PYTHON / AI DEVELOPER</p>
+          <p class="hero-bio">
+            IT Diploma student at Rajarshi Shahu Maharaj Polytechnic (92.67% SY) and Data Analytics Intern at R3 Systems. I build Python, NLP, computer vision, machine learning, and Power BI solutions.
+          </p>
+
+          <div class="signature" aria-hidden="true">Shahu Nikam</div>
+
+          <div class="hero-cta-row">
+            <a href="assests/CV/shahu_nikam_resume.pdf" class="btn-editorial js-cv-trigger" title="Opens resume in new tab and downloads PDF">
+              Download Resume <span aria-hidden="true">&nearr;</span>
+            </a>
+            <div class="hero-socials">
+              <a href="https://github.com/shahu-nikam" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub: shahu-nikam">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/shahu-nikam" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn: shahu-nikam">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="mailto:shahunikam2008@gmail.com" aria-label="Email" title="shahunikam2008@gmail.com">
                 <i class="fas fa-envelope"></i>
-
-                <div>
-                    <h4>Email</h4>
-                    <span>shahunikam2008@gmail.com</span>
-                </div>
+              </a>
+              <a href="https://wa.me/919834390783" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="+91 9834390783">
+                <i class="fab fa-whatsapp"></i>
+              </a>
             </div>
-
+          </div>
         </div>
 
+        <div class="hero-portrait-stage">
+          <div class="terracotta-disc" aria-hidden="true"></div>
+          <img
+            src="assests/images/hero_portrait.png"
+            alt="Portrait of Shahu Nikam"
+            class="hero-portrait-img"
+          >
+          <div class="circular-stamp" aria-label="Open for new projects and internships">
+            <svg viewBox="0 0 140 140" class="stamp-svg">
+              <defs>
+                <path id="stampCircle" d="M 70, 70 m -48, 0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0" />
+              </defs>
+              <text class="stamp-ring-text">
+                <textPath href="#stampCircle" startOffset="2%">
+                  OPEN FOR PROJECTS &bull; DATA &amp; AI &bull; INTERNSHIPS &bull;
+                </textPath>
+              </text>
+            </svg>
+            <div class="stamp-center">
+              <span>OPEN</span>
+              <span>FOR NEW</span>
+              <span>PROJECTS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS SECTION -->
+    <section id="projects" class="section projects-section reveal">
+      <div class="section-header-row">
+        <h2 class="editorial-heading">
+          <span>SELECTED</span>
+          <span class="accent-serif">PROJECTS</span>
+        </h2>
+        <p class="section-intro">
+          A curated selection of my GitHub repositories, AI/ML builds, research prototypes, and data analytics work.
+        </p>
+        <a href="https://github.com/shahu-nikam" target="_blank" rel="noopener noreferrer" class="editorial-link">
+          VIEW ALL ON GITHUB <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="projects-grid projects-grid-5">
+        <!-- 01: ANI-zOO AI (Real Screenshot) -->
+        <article class="project-item project-featured" data-project="anizoo" tabindex="0" role="button" aria-label="View details for ANI-zOO AI">
+          <div class="project-thumb thumb-image-wrap">
+            <img src="assests/projects/ani_zoo_ai.png" alt="ANI-zOO AI Animal Image Classifier interface screenshot">
+            <div class="thumb-hover-overlay">
+              <span>VIEW CASE STUDY</span>
+            </div>
+          </div>
+          <div class="project-caption">
+            <span class="project-num">01</span>
+            <div>
+              <h4>ANI-zOO AI</h4>
+              <p>Animal Image Classifier &middot; Flask, MobileNetV2, SQLite</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02: DeltaDetect (UI Screenshot) -->
+        <article class="project-item project-featured" data-project="deltadetect" tabindex="0" role="button" aria-label="View details for DeltaDetect">
+          <div class="project-thumb thumb-image-wrap">
+            <img src="assests/projects/deltadetect.png" alt="DeltaDetect AI Content and Plagiarism Detection UI screenshot">
+            <div class="thumb-hover-overlay">
+              <span>VIEW CASE STUDY</span>
+            </div>
+          </div>
+          <div class="project-caption">
+            <span class="project-num">02</span>
+            <div>
+              <h4>DeltaDetect</h4>
+              <p>AI Content &amp; Plagiarism Detection &middot; Python, NLP, SQLite</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03: DEPLIB (UI Screenshot) -->
+        <article class="project-item" data-project="deplib" tabindex="0" role="button" aria-label="View details for DEPLIB">
+          <div class="project-thumb thumb-image-wrap">
+            <img src="assests/projects/deplib.png" alt="DEPLIB Automated Flask Deployment Platform UI screenshot">
+            <div class="thumb-hover-overlay">
+              <span>VIEW CASE STUDY</span>
+            </div>
+          </div>
+          <div class="project-caption">
+            <span class="project-num">03</span>
+            <div>
+              <h4>DEPLIB</h4>
+              <p>Automated App Deployment &middot; Flask, SQLite, scikit-learn</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04: Space Shooter (Real Screenshot) -->
+        <article class="project-item" data-project="spaceshooter" tabindex="0" role="button" aria-label="View details for Space Shooter">
+          <div class="project-thumb thumb-image-wrap">
+            <img src="assests/projects/po.png" alt="Space Shooter 2D Arcade Game menu screenshot">
+            <div class="thumb-hover-overlay">
+              <span>VIEW CASE STUDY</span>
+            </div>
+          </div>
+          <div class="project-caption">
+            <span class="project-num">04</span>
+            <div>
+              <h4>Space Shooter</h4>
+              <p>2D Arcade Game &middot; Python, Pygame</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05: Sales Analytics BI (UI Screenshot) -->
+        <article class="project-item" data-project="powerbi" tabindex="0" role="button" aria-label="View details for Sales Analytics BI">
+          <div class="project-thumb thumb-image-wrap">
+            <img src="assests/projects/sales_kpi_bi.png" alt="Executive Sales and Profit Power BI Dashboard screenshot">
+            <div class="thumb-hover-overlay">
+              <span>VIEW CASE STUDY</span>
+            </div>
+          </div>
+          <div class="project-caption">
+            <span class="project-num">05</span>
+            <div>
+              <h4>Sales Analytics BI</h4>
+              <p>Power BI, Python &amp; SQL &middot; R3 Systems Internship</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS & EXPERTISE SECTION -->
+    <section id="skills" class="section skills-section reveal">
+      <div class="skills-three-col">
+        <!-- Left Column: Skill Bars -->
+        <div class="skills-bars-col">
+          <h2 class="editorial-heading">
+            <span>SKILLS &amp;</span>
+            <span class="accent-serif">EXPERTISE</span>
+          </h2>
+
+          <div class="skill-bars-list">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>PYTHON, NLP &amp; SCIKIT-LEARN</span>
+                <span>92%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>DATA ANALYTICS (PANDAS, NUMPY, POWER BI)</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>DATABASES (MYSQL, SQLITE, FIREBASE)</span>
+                <span>88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>FLASK, HTML, CSS &amp; JAVASCRIPT</span>
+                <span>86%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="86%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>C / C++ &amp; JAVA</span>
+                <span>84%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="84%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>GIT, GITHUB, LINUX, VS CODE &amp; FIGMA</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
+            </div>
+          </div>
+
+          <div class="coursework-block">
+            <span class="micro-label">CORE COURSEWORK &amp; CERTIFICATIONS</span>
+            <p>Operating Systems &middot; Computer Networks &middot; DBMS &middot; Information Security &middot; Certified in Python &amp; Java</p>
+          </div>
+        </div>
+
+        <!-- Middle Column: Pull Quote + Education -->
+        <div class="skills-quote-col">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <blockquote class="editorial-quote">
+            I design and build data-driven and AI-powered software that turns complex analysis into practical, reliable systems.
+          </blockquote>
+
+          <div class="education-mini-list">
+            <span class="micro-label">EDUCATION</span>
+            <div class="edu-entry">
+              <div class="edu-top">
+                <strong>Rajarshi Shahu Maharaj Polytechnic, Nashik</strong>
+                <span>2024 &ndash; 2027</span>
+              </div>
+              <p>Diploma in Information Technology &middot; FY: 80.00% | SY: 92.67%</p>
+            </div>
+            <div class="edu-entry">
+              <div class="edu-top">
+                <strong>L.P.D.P. Martha English School, Satana</strong>
+                <span>2024</span>
+              </div>
+              <p>SSC (10th Standard) &middot; 90.00%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 4 Capability Pillars -->
+        <div class="skills-pillars-col">
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fas fa-brain"></i></div>
+            <div>
+              <h3>AI, VISION &amp; NLP</h3>
+              <p>MobileNetV2 image classification, hybrid TF-IDF &amp; embeddings similarity pipelines, and ML workflows.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <h3>DATA ANALYTICS &amp; BI</h3>
+              <p>Data cleaning, exploratory analysis in Python, SQL extraction, and interactive Power BI dashboards.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fas fa-server"></i></div>
+            <div>
+              <h3>AUTOMATED PLATFORMS</h3>
+              <p>Flask web apps, automated ZIP deployment pipelines, and SQLite/MySQL persistence.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fas fa-code"></i></div>
+            <div>
+              <h3>CORE CS &amp; FULL STACK</h3>
+              <p>Strong foundation in Python, C/C++, Java, JavaScript, HTML/CSS, Figma, Git, and Linux.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & LEADERSHIP SECTION -->
+    <section id="experience" class="section experience-section reveal">
+      <div class="section-header-row">
+        <h2 class="editorial-heading">
+          <span>EXPERIENCE &amp;</span>
+          <span class="accent-serif">MILESTONES</span>
+        </h2>
+        <p class="section-intro">
+          On-site industry internship experience, published AI research, national competition finals, and student leadership.
+        </p>
+        <a href="assests/CV/shahu_nikam_resume.pdf" class="editorial-link js-cv-trigger" title="Opens resume in new tab and downloads PDF">
+          FULL RESUME PDF <span>&rarr;</span>
+        </a>
+      </div>
+
+      <!-- Internship Feature Band -->
+      <div class="internship-band">
+        <div class="internship-meta">
+          <span class="micro-label">INDUSTRY EXPERIENCE</span>
+          <h3>R3 Systems India Pvt. Ltd.</h3>
+          <p class="internship-role">Data Analytics Intern &middot; May 2026 &ndash; July 2026 &middot; On-site</p>
+        </div>
+        <ul class="internship-bullets">
+          <li>Analyzed datasets using Python to identify patterns, trends, and actionable insights.</li>
+          <li>Performed data cleaning, preprocessing, and exploratory analysis to improve data quality.</li>
+          <li>Used SQL for data extraction and manipulation to support analysis and reporting.</li>
+          <li>Built an interactive Power BI sales dashboard with KPI tracking, profit analysis, and dynamic filters.</li>
+          <li>Gained hands-on experience in Python development and machine learning workflows.</li>
+        </ul>
+      </div>
+
+      <!-- 3-Column Bordered Editorial Cards -->
+      <div id="leadership" class="editorial-cards-grid">
+        <article class="editorial-card">
+          <div class="card-quote-glyph" aria-hidden="true">&ldquo;</div>
+          <p class="card-text">
+            Co-authored research paper: <em>&ldquo;DeltaDetect AI-Powered Plagiarism Detection and Automated Report Generation&rdquo;</em>, published in IJIRT, Vol. 13, Issue 5, October 2026 (Paper ID: 209569).
+          </p>
+          <div class="card-footer">
+            <span class="card-badge"><i class="fas fa-book-open"></i></span>
+            <div>
+              <strong>IJIRT Publication</strong>
+              <span>Research Co-Author &middot; Oct 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-quote-glyph" aria-hidden="true">&ldquo;</div>
+          <p class="card-text">
+            Finalist at <strong>Smart India Hackathon 2025</strong> (Team MediSight &mdash; wearable healthcare &amp; AI solution) and <strong>National Entrepreneurship Challenge 2025</strong> (E-Cell, IIT Bombay &mdash; Rank 57 / 4,000+ teams with Team RSM Titans).
+          </p>
+          <div class="card-footer">
+            <span class="card-badge"><i class="fas fa-trophy"></i></span>
+            <div>
+              <strong>National Finalist</strong>
+              <span>SIH 2025 &amp; NEC IIT Bombay</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-quote-glyph" aria-hidden="true">&ldquo;</div>
+          <p class="card-text">
+            Served as <strong>Technical Event Head</strong> leading department-level technical coordination &amp; execution, and as <strong>Class Representative &amp; College Event Host</strong> representing students and hosting campus events.
+          </p>
+          <div class="card-footer">
+            <span class="card-badge"><i class="fas fa-users"></i></span>
+            <div>
+              <strong>Campus Leadership</strong>
+              <span>Event Head &amp; Class Representative</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT & FOOTER SECTION -->
+    <section id="contact" class="section contact-section reveal">
+      <div class="contact-top-grid">
+        <!-- Left: Headline & Contact Form -->
+        <div class="contact-left">
+          <h2 class="editorial-heading contact-heading">
+            <span>LET&rsquo;S CREATE</span>
+            <span class="accent-serif">SOMETHING GREAT</span>
+          </h2>
+          <p class="contact-lead">
+            Have an internship opportunity, data/AI project, or collaboration in mind? Let&rsquo;s build something impactful.
+          </p>
+
+          <form id="contactForm" class="editorial-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="91dd446a-02e3-4b31-a666-0130445f4784">
+            <input type="hidden" name="subject" value="New Portfolio Message for Shahu Nikam">
+
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Your Name" required aria-label="Your Name">
+              <input type="email" name="email" placeholder="Your Email" required aria-label="Your Email">
+            </div>
+            <input type="text" name="topic" placeholder="Subject" required aria-label="Subject">
+            <textarea name="message" rows="3" placeholder="Tell me about your project or opportunity..." required aria-label="Your Message"></textarea>
+            <div class="form-submit-row">
+              <button type="submit" class="btn-editorial">
+                Send Message <span aria-hidden="true">&rarr;</span>
+              </button>
+              <span id="formStatus" class="form-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Middle: QR Code Block -->
+        <div class="contact-qr-col">
+          <div class="qr-frame">
+            <img src="assests/images/qr-github.png" alt="QR Code to Shahu Nikam GitHub profile">
+          </div>
+          <div class="qr-caption">
+            <svg class="qr-arrow" viewBox="0 0 42 30" fill="none" aria-hidden="true">
+              <path d="M4 26 C18 24, 28 16, 32 4 M32 4 L25 8 M32 4 L37 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>SCAN TO VISIT<br>MY GITHUB</span>
+          </div>
+        </div>
+
+        <!-- Right: Direct Contact Details -->
+        <div class="contact-details-col">
+          <a href="mailto:shahunikam2008@gmail.com" class="contact-detail-item">
+            <span class="detail-icon"><i class="fas fa-envelope"></i></span>
+            <div>
+              <span class="detail-label">Email</span>
+              <strong>shahunikam2008@gmail.com</strong>
+            </div>
+          </a>
+
+          <a href="tel:+919834390783" class="contact-detail-item">
+            <span class="detail-icon"><i class="fas fa-phone"></i></span>
+            <div>
+              <span class="detail-label">Phone / WhatsApp</span>
+              <strong>+91 9834390783</strong>
+            </div>
+          </a>
+
+          <a href="https://github.com/shahu-nikam" target="_blank" rel="noopener noreferrer" class="contact-detail-item">
+            <span class="detail-icon"><i class="fab fa-github"></i></span>
+            <div>
+              <span class="detail-label">GitHub &amp; HackerRank</span>
+              <strong>github.com/shahu-nikam &middot; @shahunikam2008</strong>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/shahu-nikam" target="_blank" rel="noopener noreferrer" class="contact-detail-item">
+            <span class="detail-icon"><i class="fab fa-linkedin-in"></i></span>
+            <div>
+              <span class="detail-label">LinkedIn</span>
+              <strong>linkedin.com/in/shahu-nikam</strong>
+            </div>
+          </a>
+
+          <div class="contact-detail-item">
+            <span class="detail-icon"><i class="fas fa-location-dot"></i></span>
+            <div>
+              <span class="detail-label">Location</span>
+              <strong>Nashik / Satana, Maharashtra, India</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 SHAHU NIKAM</span>
+      <span>DATA ANALYTICS &amp; PYTHON / AI DEVELOPER</span>
     </div>
+  </footer>
 
-</section>
-
-<footer>
-  <div class="dou">© DOU: 23/06/2026 </div>
-</footer>
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>

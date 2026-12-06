@@ -1,268 +1,227 @@
+// =========================================================
+// SHAHU NIKAM — EDITORIAL PORTFOLIO SCRIPT
+// =========================================================
 
+// 1. Scroll Progress Bar
+const scrollBar = document.getElementById("scrollBar");
+window.addEventListener("scroll", () => {
+  if (!scrollBar) return;
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+});
 
-const roles = ["Data Scientist","Power BI Analyst","Python Developer","UI/UX Designer","Game Developer"];
-let i = 0, j = 0;
-let currentRole = "";
-let isDeleting = false;
+// 2. Resume Quick-Access: Open in New Tab AND Trigger Download Simultaneously
+document.querySelectorAll(".js-cv-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", (e) => {
+    e.preventDefault();
+    const pdfUrl = trigger.getAttribute("href");
+    if (!pdfUrl) return;
 
-function type() {
-  currentRole = roles[i];
-  
-  if (!isDeleting) {
-    document.getElementById("typing").textContent = currentRole.substring(0, j++);
-    if (j > currentRole.length) {
-      isDeleting = true;
-      setTimeout(type, 1000);
-      return;
-    }
-  } else {
-    document.getElementById("typing").textContent = currentRole.substring(0, j--);
-    if (j === 0) {
-      isDeleting = false;
-      i = (i + 1) % roles.length;
-    }
-  }
-  setTimeout(type, isDeleting ? 50 : 100);
-}
-type();
+    // Open in new tab for instant preview
+    window.open(pdfUrl, "_blank", "noopener,noreferrer");
 
-// MOBILE HAMBURGER MENU
+    // Trigger file download
+    const dlLink = document.createElement("a");
+    dlLink.href = pdfUrl;
+    dlLink.download = "Shahu_Nikam_Resume.pdf";
+    document.body.appendChild(dlLink);
+    dlLink.click();
+    dlLink.remove();
+  });
+});
+
+// 3. Mobile Navigation Drawer
 const hamburgerBtn = document.getElementById("hamburgerBtn");
 const navLinks = document.getElementById("navLinks");
 
 if (hamburgerBtn && navLinks) {
   hamburgerBtn.addEventListener("click", () => {
-    hamburgerBtn.classList.toggle("active");
-    navLinks.classList.toggle("active");
+    const isOpen = navLinks.classList.toggle("open");
+    hamburgerBtn.classList.toggle("active", isOpen);
+    hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
-  // close menu when a link is tapped
-  navLinks.querySelectorAll("a").forEach(link => {
+  navLinks.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
       hamburgerBtn.classList.remove("active");
-      navLinks.classList.remove("active");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
     });
   });
 }
 
+// 4. Section Reveal + Skill Bar Animation on Intersection
+const revealSections = document.querySelectorAll(".reveal");
+const skillFills = document.querySelectorAll(".skill-fill");
 
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        if (entry.target.id === "skills") {
+          skillFills.forEach((bar) => {
+            const target = bar.getAttribute("data-width");
+            if (target) bar.style.width = target;
+          });
+        }
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
 
-const toggleBtn = document.getElementById("themeToggle");
+revealSections.forEach((sec) => sectionObserver.observe(sec));
 
-if (toggleBtn) {
-  toggleBtn.onclick = () => {
-    document.body.classList.toggle("light-mode");
-    localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
-  };
-}
-
-// load saved theme
-if(localStorage.getItem("theme") === "light") {
-  document.body.classList.add("light-mode");
-}
-const form = document.getElementById("contact-form");
-const status = document.getElementById("status");
-
-if (form) {
-  form.addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
-      .then(() => {
-        if (status) status.innerText = " Message sent!";
-        form.reset();
-      }, (error) => {
-        if (status) status.innerText = "TRY AGAIN";
-        console.error(error);
-      });
-  });
-}
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.section').forEach(el => observer.observe(el));
-// CERT VIEWER
-function openCert(src) {
-  document.getElementById("certModal").style.display = "flex";
-  document.getElementById("certImage").src = src;
-}
-
-function closeCert() {
-  document.getElementById("certModal").style.display = "none";
-}
-
-
-
-const cards = document.querySelectorAll(".skill-card");
-
-const cardObserver = new IntersectionObserver(entries => {
-  entries.forEach((entry, index) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.classList.add("show");
-      }, index * 150); // delay
-    }
-  });
-}, { threshold: 0.2 });
-
-cards.forEach(card => cardObserver.observe(card));
-cards.forEach(card => {
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    card.style.setProperty('--x', x + "px");
-    card.style.setProperty('--y', y + "px");
-
-    card.style.setProperty('--glowX', x + "px");
-    card.style.setProperty('--glowY', y + "px");
-
-    card.style.setProperty('--mouse-x', x + "px");
-    card.style.setProperty('--mouse-y', y + "px");
-
-    card.style.setProperty('--light-x', x + "px");
-    card.style.setProperty('--light-y', y + "px");
-
-    card.querySelector("::before");
-    card.style.setProperty('--before-x', x + "px");
-    card.style.setProperty('--before-y', y + "px");
-
-    card.style.setProperty('--posX', x + "px");
-    card.style.setProperty('--posY', y + "px");
-
-    card.style.setProperty('--moveX', x + "px");
-    card.style.setProperty('--moveY', y + "px");
-
-    card.style.setProperty('--cursorX', x + "px");
-    card.style.setProperty('--cursorY', y + "px");
-
-    card.style.setProperty('--gx', x + "px");
-    card.style.setProperty('--gy', y + "px");
-
-    card.style.setProperty('--px', x + "px");
-    card.style.setProperty('--py', y + "px");
-
-    card.style.setProperty('--tx', x + "px");
-    card.style.setProperty('--ty', y + "px");
-
-    card.style.setProperty('--lx', x + "px");
-    card.style.setProperty('--ly', y + "px");
-
-    card.style.setProperty('--cx', x + "px");
-    card.style.setProperty('--cy', y + "px");
-
-    card.style.setProperty('--bx', x + "px");
-    card.style.setProperty('--by', y + "px");
-
-    card.style.setProperty('--ux', x + "px");
-    card.style.setProperty('--uy', y + "px");
-
-    card.style.setProperty('--rx', x + "px");
-    card.style.setProperty('--ry', y + "px");
-
-    card.style.setProperty('--vx', x + "px");
-    card.style.setProperty('--vy', y + "px");
-
-    card.style.setProperty('--sx', x + "px");
-    card.style.setProperty('--sy', y + "px");
-
-    card.style.setProperty('--zx', x + "px");
-    card.style.setProperty('--zy', y + "px");
-
-    card.style.setProperty('--gx', x + "px");
-    card.style.setProperty('--gy', y + "px");
-
-    card.style.setProperty('--fx', x + "px");
-    card.style.setProperty('--fy', y + "px");
-
-    card.style.setProperty('--hx', x + "px");
-    card.style.setProperty('--hy', y + "px");
-
-    card.style.setProperty('--jx', x + "px");
-    card.style.setProperty('--jy', y + "px");
-
-    card.style.setProperty('--kx', x + "px");
-    card.style.setProperty('--ky', y + "px");
-
-    card.style.setProperty('--mx', x + "px");
-    card.style.setProperty('--my', y + "px");
-
-    card.style.setProperty('--nx', x + "px");
-    card.style.setProperty('--ny', y + "px");
-
-    card.style.setProperty('--ox', x + "px");
-    card.style.setProperty('--oy', y + "px");
-
-    card.style.setProperty('--qx', x + "px");
-    card.style.setProperty('--qy', y + "px");
-
-    card.style.setProperty('--wx', x + "px");
-    card.style.setProperty('--wy', y + "px");
-
-    card.style.setProperty('--yx', x + "px");
-    card.style.setProperty('--yy', y + "px");
-
-    card.style.setProperty('--zx', x + "px");
-    card.style.setProperty('--zy', y + "px");
-
-    card.style.setProperty('--gx', x + "px");
-    card.style.setProperty('--gy', y + "px");
-
-    card.style.setProperty('--px', x + "px");
-    card.style.setProperty('--py', y + "px");
-  });
-});
-document.querySelectorAll(".skill-fill").forEach(bar => {
-  const width = bar.style.width;
-  bar.style.width = "0";
-  setTimeout(() => {
-    bar.style.width = width;
-  }, 500);
-});
-const skills = document.querySelectorAll('.progress');
-
-const showSkills = () => {
-  skills.forEach(skill => {
-    const rect = skill.getBoundingClientRect();
-
-    if (rect.top < window.innerHeight - 50) {
-      skill.style.width = skill.getAttribute('data-width');
-    }
-  });
+// 5. Project Case Study Modal Data (Resume + GitHub Repositories)
+const PROJECT_DATA = {
+  anizoo: {
+    num: "01",
+    title: "ANI-zOO AI – Smart Animal Image Classifier",
+    stack: "Flask · TensorFlow / Keras (MobileNetV2) · SQLite",
+    bullets: [
+      "Built an AI-powered Flask web application that identifies animals from uploaded images using a MobileNetV2-based Keras model.",
+      "Implemented user authentication (registration, login, logout with hashed passwords) and SQLite-backed prediction history.",
+      "Added an active-learning loop where low-confidence predictions can be labeled by users to grow the training dataset."
+    ],
+    links: [
+      { label: "View Repository on GitHub", href: "https://github.com/shahu-nikam/ANI-zOO-AI" }
+    ]
+  },
+  deltadetect: {
+    num: "02",
+    title: "DeltaDetect – AI Content & Plagiarism Detection",
+    stack: "Python · NLP · SQLite · IJIRT Published",
+    bullets: [
+      "Developed a web-based prototype for assessing AI-generated content and document originality.",
+      "Implemented text extraction and statistical feature analysis to generate interpretable content scores.",
+      "Designed a hybrid similarity approach using TF-IDF, cosine similarity, and sentence embeddings.",
+      "Co-authored a research paper: DeltaDetect AI-Powered Plagiarism Detection and Automated Report Generation, IJIRT, Vol. 13, Issue 5, October 2026 (Paper ID: 209569)."
+    ],
+    links: [
+      { label: "View GitHub Profile", href: "https://github.com/shahu-nikam" }
+    ]
+  },
+  deplib: {
+    num: "03",
+    title: "DEPLIB – Automated Application Deployment Platform",
+    stack: "Flask · SQLite · scikit-learn",
+    bullets: [
+      "Built a lightweight platform to deploy Flask applications from ZIP files with automated setup.",
+      "Automated dependency installation, port allocation, and application process management.",
+      "Used machine learning models to estimate startup time and deployment success probability."
+    ],
+    links: [
+      { label: "View GitHub Profile", href: "https://github.com/shahu-nikam" }
+    ]
+  },
+  spaceshooter: {
+    num: "04",
+    title: "Space Shooter – 2D Arcade Game",
+    stack: "Python · Pygame",
+    bullets: [
+      "Developed a 2D arcade game with multiple difficulty levels, enemy types, and boss encounters.",
+      "Implemented power-ups, combo scoring, lives, high scores, and interactive game menus.",
+      "Designed game mechanics, collision detection, and real-time score tracking."
+    ],
+    links: [
+      { label: "View Repository on GitHub", href: "https://github.com/shahu-nikam/Spaceshooter" }
+    ]
+  },
+  powerbi: {
+    num: "05",
+    title: "Sales KPI Dashboard & Analytics Pipeline",
+    stack: "Power BI · Python · SQL · R3 Systems Internship",
+    bullets: [
+      "Analyzed datasets using Python to identify patterns, trends, and actionable insights at R3 Systems India Pvt. Ltd. (May 2026 – July 2026).",
+      "Performed data cleaning, preprocessing, and exploratory analysis to improve data quality.",
+      "Used SQL for data extraction and manipulation to support analysis and reporting.",
+      "Built an interactive Power BI sales dashboard with KPI tracking, profit analysis, and dynamic filters."
+    ],
+    links: [
+      { label: "Explore Portfolio Repo", href: "https://github.com/shahu-nikam/Portfolio" }
+    ]
+  }
 };
 
-window.addEventListener('scroll', showSkills);
+const modal = document.getElementById("projectModal");
+const modalNum = document.getElementById("modalNum");
+const modalTitle = document.getElementById("modalTitle");
+const modalStack = document.getElementById("modalStack");
+const modalBullets = document.getElementById("modalBullets");
+const modalActions = document.getElementById("modalActions");
 
-// ================= COUNTER ANIMATION =================
+function openProjectModal(key) {
+  const data = PROJECT_DATA[key];
+  if (!data || !modal) return;
 
-let counter = document.querySelectorAll(".counter");
+  modalNum.textContent = data.num;
+  modalTitle.textContent = data.title;
+  modalStack.textContent = data.stack;
+  modalBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
+  modalActions.innerHTML = data.links
+    .map(
+      (l) =>
+        `<a href="${l.href}" target="_blank" rel="noopener noreferrer" class="btn-editorial">${l.label} &nearr;</a>`
+    )
+    .join("");
 
-let interval = 3000;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
 
-counter.forEach((value) => {
+function closeProjectModal() {
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
 
-    let startValue = 0;
-
-    let endValue = parseInt(value.getAttribute("data-val"));
-
-    let duration = Math.floor(interval / endValue);
-
-    let counterSet = setInterval(function () {
-
-        startValue += 1;
-
-        value.textContent = startValue;
-
-        if (startValue == endValue) {
-
-            clearInterval(counterSet);
-        }
-    }, duration);
-
+document.querySelectorAll(".project-item").forEach((card) => {
+  const key = card.getAttribute("data-project");
+  card.addEventListener("click", () => openProjectModal(key));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openProjectModal(key);
+    }
+  });
 });
+
+document.querySelectorAll("[data-close-modal]").forEach((el) => {
+  el.addEventListener("click", closeProjectModal);
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal && !modal.hidden) {
+    closeProjectModal();
+  }
+});
+
+// 6. Async Web3Forms Contact Submission
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+if (contactForm && formStatus) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    formStatus.textContent = "Sending...";
+    try {
+      const formData = new FormData(contactForm);
+      const res = await fetch(contactForm.action, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" }
+      });
+      if (res.ok) {
+        formStatus.textContent = "Message sent! Thank you for reaching out.";
+        contactForm.reset();
+      } else {
+        formStatus.textContent = "Could not send message. Please email shahunikam2008@gmail.com directly.";
+      }
+    } catch {
+      formStatus.textContent = "Network error. Please email shahunikam2008@gmail.com directly.";
+    }
+  });
+}
